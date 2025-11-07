@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jacobian Calculator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #eef3f9;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #2b4b77;
+    }
+    input, textarea {
+      width: 250px;
+      height: 35px;
+      font-size: 16px;
+      margin: 5px;
+      border: 1px solid #999;
+      border-radius: 5px;
+      padding: 5px;
+      text-align: center;
+    }
+    button {
+      background-color: #2b4b77;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1e3352;
+    }
+    #result {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: inline-block;
+      text-align: left;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    }
+    pre {
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jacobian Matrix Calculator</h1>
+  <p>Enter functions and variables (comma-separated):</p>
+
+  <textarea id="functions" rows="3" placeholder="Example: x^2 + y^2, x*y + y^2"></textarea><br>
+  <input id="variables" placeholder="Variables: x, y"><br>
+  <button onclick="computeJacobian()">Compute Jacobian</button>
+
+  <div id="result"></div>
+
+  <script>
+    function computeJacobian() {
+      const funcsText = document.getElementById("functions").value;
+      const varsText = document.getElementById("variables").value;
+
+      try {
+        // Parse input
+        const funcs = funcsText.split(',').map(f => f.trim());
+        const vars = varsText.split(',').map(v => v.trim());
+        
+        // Compute Jacobian matrix
+        const jacobianMatrix = funcs.map(f =>
+          vars.map(v => math.derivative(f, v).toString())
+        );
+
+        // Display result
+        document.getElementById("result").innerHTML = `
+          <h3>Result:</h3>
+          <pre><b>Functions:</b> ${JSON.stringify(funcs, null, 2)}</pre>
+          <pre><b>Variables:</b> ${JSON.stringify(vars, null, 2)}</pre>
+          <pre><b>Jacobian Matrix:</b>\n${JSON.stringify(jacobianMatrix, null, 2)}</pre>
+        `;
+      } catch (err) {
+        document.getElementById("result").innerHTML = `<p style="color:red;">Error: Invalid input. Please check your functions and variables.</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
